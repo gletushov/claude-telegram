@@ -104,9 +104,11 @@ permission_mode: acceptEdits
 #   - "Bash"
 
 # modules:                              # optional plugin modules (loaded at startup)
-#   - import: ./modules/voice.mjs       # resolved relative to `workspace`
+#   - import: claude-telegram/voice     # bundled voice transcription module
 #     options:
-#       provider: openai
+#       provider: groq
+#       apiKey: ${GROQ_API_KEY}
+#       model: whisper-large-v3-turbo
 #   - import: claude-telegram-whoop-module
 #     options:
 #       client_id: ${WHOOP_CLIENT_ID}
@@ -188,6 +190,9 @@ Module import rules:
 - Anything else is treated as a package specifier and resolved by Node
 - Modules must export a default object or a default factory function
 
+Built-in package modules:
+- `claude-telegram/voice` — transcribe Telegram voice messages and video notes with OpenAI, Groq, Z.ai, or a custom Whisper-compatible endpoint
+
 Minimal module example (`{workspace}/modules/hello.mjs`):
 
 ```js
@@ -203,6 +208,30 @@ export default function createModule() {
   };
 }
 ```
+
+### Built-in voice module
+
+```yaml
+modules:
+  - import: claude-telegram/voice
+    options:
+      provider: groq
+      apiKey: ${GROQ_API_KEY}
+      model: whisper-large-v3-turbo
+      showProgress: true
+      autoSendToClaude: true
+      maxDuration: 300
+```
+
+Voice module options:
+- `provider`: `openai`, `groq`, `zai`, or `custom`
+- `apiKey`: API key for the transcription provider
+- `model`: transcription model name
+- `baseUrl`: custom base URL for `openai`, `zai`, or `custom`
+- `language`: optional fixed language code
+- `showProgress`: show a temporary "Transcribing..." message
+- `autoSendToClaude`: forward the transcript to Claude after transcription
+- `maxDuration`: maximum duration in seconds for voice and video notes
 
 ### Hooks (memory, security, post-processing)
 

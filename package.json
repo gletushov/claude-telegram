@@ -9,6 +9,10 @@
     ".": {
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts"
+    },
+    "./voice": {
+      "import": "./dist/src/voice.js",
+      "types": "./dist/src/voice.d.ts"
     }
   },
   "bin": {
